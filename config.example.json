@@ -1,0 +1,7 @@
+{
+  "apiBase": "https://feedstock-staging.mahoro.workers.dev",
+  "apiKey": "fdk_live_xxx_アプリのDevelopersで発行",
+  "sources": [412, 7, 50],
+  "itemsPerSource": 8,
+  "recipe": "morning"
+}
