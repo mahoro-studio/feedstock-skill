@@ -29,8 +29,15 @@ function htmlToText(html) {
 }
 
 try {
+  // 現実的なブラウザUA（UAだけ見るサイトを通すため）。
+  // 注: JS実行/TLS指紋/Cookieを伴う本物のブラウザを要求するbot対策（例: openai.com）は、
+  // どのUAでも 403。その場合は collect の RSS summary にフォールバックする（SKILL.md 参照）。
   const r = await fetch(url, {
-    headers: { "user-agent": "FeedstockSkill/0.1 (+personal reading)", accept: "text/html,*/*" },
+    headers: {
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+      accept: "text/html,application/xhtml+xml,*/*;q=0.8",
+      "accept-language": "ja,en;q=0.8",
+    },
     redirect: "follow",
   });
   if (!r.ok) {
