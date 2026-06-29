@@ -36,6 +36,6 @@ Feedstock は「良質なRSS情報源だけのレジストリ（データ層）�
 > ホスト型のスケジュール配信（Slack/メール）は Feedstock の Pro で将来提供予定。
 
 ## 配信（任意・利用者側で配線）
-- **Slack**: Incoming Webhook URL に整形済みテキストを POST（`curl -XPOST -d '{"text":"…"}' $SLACK_WEBHOOK`）。
-- **メール**: 任意の送信手段（Resend 等）に渡す。
-本Skillは生成までを担当し、配信先の鍵は利用者が持つ。
+- **Slack**: 整形済みダイジェストを `node scripts/deliver-slack.mjs "<本文>"`（または `cat digest.md | SLACK_WEBHOOK=… node scripts/deliver-slack.mjs`）で Incoming Webhook へ投稿。
+- **メール**: 任意の送信手段（Resend 等）に整形済みテキストを渡す。
+本Skillは生成までを担当し、配信先の鍵（Webhook/API）は利用者が持つ。サービスは配信に関与しない。
