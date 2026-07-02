@@ -1,7 +1,6 @@
 {
-  "apiBase": "https://feedstock-staging.mahoro.workers.dev",
-  "apiKey": "fdk_live_xxx_アプリのDevelopersで発行",
   "sources": [412, 7, 50],
   "itemsPerSource": 8,
-  "recipe": "morning"
+  "recipe": "morning",
+  "_note": "既定は OAuth（MCP）で動くため apiKey は不要。scripts/collect.mjs など将来のAPIキー方式を使う場合のみ apiBase/apiKey を足す（apiKey はアプリの Developers で発行）。"
 }
