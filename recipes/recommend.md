@@ -1,6 +1,7 @@
 # レシピ: おすすめ情報源を探す（recommend / discover）
 
 > 「○○のおすすめフィード教えて」など**発見**リクエスト用。購読リストのダイジェストではなく、テーマから良質ソースを探して提案する。
+> 出力は依頼者の言語で。Write in the requester's language.
 
 ## 手順
 1. `/v1/sources`（または MCP `find_feeds`）でテーマを検索。必要なら複数タグ/クエリ（例: ai と product）を投げ、結果を統合。
